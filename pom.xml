@@ -21,6 +21,15 @@
 
     <properties>
         <java.version>1.8</java.version>
+        <!--
+          在 JDK 21 环境下继续按 Java 8 语法/字节码编译：
+          1) 避免 IDEA 或 Maven 因默认语言级别推断不一致导致“JDK 版本不匹配”提示；
+          2) 确保产物仍可运行在 Java 8 目标环境（如果后续有老环境部署需求也可兼容）。
+        -->
+        <maven.compiler.source>8</maven.compiler.source>
+        <maven.compiler.target>8</maven.compiler.target>
+        <maven.compiler.release>8</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <guli.version>0.0.1-SNAPSHOT</guli.version>
         <mybatis-plus.version>3.0.5</mybatis-plus.version>
         <velocity.version>2.0</velocity.version>
@@ -193,6 +202,17 @@
     </dependencyManagement>
     <build>
         <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <!-- 显式声明 release，避免高版本 JDK 下 source/target 仅“语法兼容”但 API 不一致的问题 -->
+                    <release>${maven.compiler.release}</release>
+                    <encoding>${project.build.sourceEncoding}</encoding>
+                    <parameters>true</parameters>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>

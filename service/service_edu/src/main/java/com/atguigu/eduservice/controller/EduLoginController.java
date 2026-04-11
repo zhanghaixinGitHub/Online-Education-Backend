@@ -19,4 +19,11 @@ public class EduLoginController {
     public R info() {
         return R.ok().data("roles","[admin]").data("name","admin").data("avatar","https://wpimg.wallstcn.com/f778738c-e4f8-4870-b634-56703b4acafe.gif");
     }
+
+    // logout
+    @PostMapping("logout")
+    public R logout() {
+        // 当前演示项目使用前端本地 token 模拟登录态，这里直接返回成功即可。
+        return R.ok();
+    }
 }
